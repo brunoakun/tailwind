@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IOpcionesMenu } from '../../interfaces/iopciones-menu';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { GifsService } from '../../services/gifsService';
 
 @Component({
   selector: 'app-menu-opciones',
@@ -23,4 +24,6 @@ export class MenuOpciones {
       url: 'search',
     },
   ];
+
+  constructor(public gifsSrv: GifsService) {}
 }

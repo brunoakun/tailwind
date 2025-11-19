@@ -1,5 +1,6 @@
 import { Component, input, Input } from '@angular/core';
 import { GifListItem } from '../gif-list-item/gif-list-item';
+import { IGif } from '../../interfaces/igif';
 
 @Component({
   selector: 'app-gif-list',
@@ -10,5 +11,5 @@ import { GifListItem } from '../gif-list-item/gif-list-item';
 export class GifList {
   // recibir un Input con la lista de gifs
   // @Input() imageUrls: string[] = [];
-  imageUrls = input.required<string[]>();
+  gifs = input.required<IGif[]>();
 }

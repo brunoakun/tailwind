@@ -1,4 +1,5 @@
-import { Component, input, Input } from '@angular/core';
+import { Component, input, Input, signal } from '@angular/core';
+import { IGif } from '../../interfaces/igif';
 
 @Component({
   selector: 'app-gif-list-item',
@@ -8,5 +9,5 @@ import { Component, input, Input } from '@angular/core';
 })
 export class GifListItem {
   // recibir la url del gif como señal de entrada
-  imageUrl = input.required<string>();
+  gif = input.required<IGif>(); //signal<IGif
 }
