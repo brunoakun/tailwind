@@ -4,7 +4,7 @@
   @for(opcion of opciones; track opcion.url){
   <a [routerLink]="opcion.url"
      [routerLinkActive]=" 'bg-blue-800'"
-     class="mt-1 rounded-full w-full px-2 inline-flex space-x-2 items-center border border-slate-700 py-3 hover:bg-white/5 transition ease-linear duration-150">
+     class="mt-1 rounded-full w-full px-2 inline-flex space-x-2 items-center border border-slate-700 py-3 hover:bg-blue-800 transition ease-linear duration-150">
     <div>
       <i class="{{opcion.icono}} text-white"></i>
     </div>
@@ -19,7 +19,7 @@
     @for(busqueda of gifsSrv.searchHistoryKeys() ; track busqueda){
     <a [routerLink]="['/panel/search-history/', busqueda]"
        [routerLinkActive]=" 'bg-blue-800'"
-       class="mt-1 rounded-full w-full px-2 inline-flex space-x-2 items-center border border-slate-700 py-3 hover:bg-white/5 transition ease-linear duration-150">
+       class="mt-1 rounded-full w-full px-2 inline-flex space-x-2 items-center border border-slate-700 py-3 hover:bg-blue-800  transition ease-linear duration-150">
       <div>
         <i class="fa-solid fa-clock-rotate-left text-stone-400"></i>
       </div>

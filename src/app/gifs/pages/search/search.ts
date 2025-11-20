@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
-import { GifsService } from '../../services/gifsService';
+// componentes
+import { Component, signal } from '@angular/core';
 import { GifList } from '../../components/gif-list/gif-list';
+
+// servicios
+import { GifsService } from '../../services/gifsService';
+
+// interfaces
 import { IGif } from '../../interfaces/igif';
-
-
 
 @Component({
   selector: 'app-search',
@@ -12,6 +15,7 @@ import { IGif } from '../../interfaces/igif';
   styleUrl: './search.css',
 })
 export default class Search {
+  imgList = signal<IGif[]>([]);
   constructor(public gifsSrv: GifsService) {}
 
   buscar(query: string) {
@@ -21,7 +25,7 @@ export default class Search {
         titulo: item.title,
         url: item.images.original.url,
       }));
-      this.gifsSrv.trendingGifs.set(gifs);
+      this.imgList.set(gifs);
       console.log('__gifs encontrados: ', gifs);
     });
   }
